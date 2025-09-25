@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watchdog Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">🐾 Watchdog</div>
+    <label class="switch">
+      <input type="checkbox" id="theme-toggle">
+      <span class="slider"></span>
+    </label>
+  </header>
+  <section class="summary">
+    <div class="summary-card total">3 Domains</div>
+    <div class="summary-card running">1 Running</div>
+    <div class="summary-card soon">1 Expiring Soon</div>
+    <div class="summary-card expired">1 Expired</div>
+  </section>
+  <section class="table-section">
+    <h2>Domains Overview</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Domain</th>
+            <th>Certs</th>
+            <th>IP</th>
+            <th>Reachable</th>
+            <th>Mutated</th>
+            <th>Expiry</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>venom.org</strong></td>
+            <td>2</td>
+            <td>1</td>
+            <td>
+              <div class="progress-bar">
+                <span style="width: 100%"></span>
+              </div>
+              <small>3/3</small>
+            </td>
+            <td>12 Sep 2025</td>
+            <td>
+              <div class="progress-bar green">
+                <span style="width: 85%"></span>
+              </div>
+              <small>320 days</small>
+            </td>
+            <td><span class="badge running">Running</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>spidy.org</strong></td>
+            <td>1</td>
+            <td>2</td>
+            <td>
+              <div class="progress-bar">
+                <span style="width: 66%"></span>
+              </div>
+              <small>2/3</small>
+            </td>
+            <td>18 Sep 2025</td>
+            <td>
+              <div class="progress-bar yellow">
+                <span style="width: 5%"></span>
+              </div>
+              <small>11 days</small>
+            </td>
+            <td><span class="badge soon">Expiring Soon</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>marvel.com</strong></td>
+            <td>3</td>
+            <td>1</td>
+            <td>
+              <div class="progress-bar red">
+                <span style="width: 0%"></span>
+              </div>
+              <small>0/2</small>
+            </td>
+            <td>05 Sep 2025</td>
+            <td>
+              <div class="progress-bar red">
+                <span style="width: 0%"></span>
+              </div>
+              <small>Expired</small>
+            </td>
+            <td><span class="badge expired">Expired</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("theme-toggle").addEventListener("change", () => {
+      document.body.classList.toggle("dark");
+    });
+  </script>
+</body>
+</html>
